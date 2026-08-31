@@ -9,19 +9,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "items")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Item {
 
     @Id
@@ -34,4 +24,66 @@ public class Item {
 
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
+
+    public Item() {
+    }
+
+    public Item(Long id, Product product, Integer quantity) {
+        this.id = id;
+        this.product = product;
+        this.quantity = quantity;
+    }
+
+    public static ItemBuilder builder() {
+        return new ItemBuilder();
+    }
+
+    public static class ItemBuilder {
+        private Long id;
+        private Product product;
+        private Integer quantity;
+
+        public ItemBuilder id(Long id) {
+            this.id = id;
+            return this;
+        }
+
+        public ItemBuilder product(Product product) {
+            this.product = product;
+            return this;
+        }
+
+        public ItemBuilder quantity(Integer quantity) {
+            this.quantity = quantity;
+            return this;
+        }
+
+        public Item build() {
+            return new Item(id, product, quantity);
+        }
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
 }

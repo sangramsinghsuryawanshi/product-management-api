@@ -10,21 +10,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.Instant;
 
 @Entity
 @Table(name = "refresh_tokens")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class RefreshToken {
 
     @Id
@@ -42,7 +32,6 @@ public class RefreshToken {
     private Instant expiryDate;
 
     @Column(name = "revoked", nullable = false)
-    @Builder.Default
     private boolean revoked = false;
 
     @Column(name = "created_on", nullable = false, updatable = false)
@@ -50,6 +39,128 @@ public class RefreshToken {
 
     @Column(name = "replaced_by", length = 255)
     private String replacedBy;
+
+    public RefreshToken() {
+    }
+
+    public RefreshToken(Long id, String token, User user, Instant expiryDate, boolean revoked, Instant createdOn, String replacedBy) {
+        this.id = id;
+        this.token = token;
+        this.user = user;
+        this.expiryDate = expiryDate;
+        this.revoked = revoked;
+        this.createdOn = createdOn;
+        this.replacedBy = replacedBy;
+    }
+
+    public static RefreshTokenBuilder builder() {
+        return new RefreshTokenBuilder();
+    }
+
+    public static class RefreshTokenBuilder {
+        private Long id;
+        private String token;
+        private User user;
+        private Instant expiryDate;
+        private boolean revoked = false;
+        private Instant createdOn;
+        private String replacedBy;
+
+        public RefreshTokenBuilder id(Long id) {
+            this.id = id;
+            return this;
+        }
+
+        public RefreshTokenBuilder token(String token) {
+            this.token = token;
+            return this;
+        }
+
+        public RefreshTokenBuilder user(User user) {
+            this.user = user;
+            return this;
+        }
+
+        public RefreshTokenBuilder expiryDate(Instant expiryDate) {
+            this.expiryDate = expiryDate;
+            return this;
+        }
+
+        public RefreshTokenBuilder revoked(boolean revoked) {
+            this.revoked = revoked;
+            return this;
+        }
+
+        public RefreshTokenBuilder createdOn(Instant createdOn) {
+            this.createdOn = createdOn;
+            return this;
+        }
+
+        public RefreshTokenBuilder replacedBy(String replacedBy) {
+            this.replacedBy = replacedBy;
+            return this;
+        }
+
+        public RefreshToken build() {
+            return new RefreshToken(id, token, user, expiryDate, revoked, createdOn, replacedBy);
+        }
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Instant getExpiryDate() {
+        return expiryDate;
+    }
+
+    public void setExpiryDate(Instant expiryDate) {
+        this.expiryDate = expiryDate;
+    }
+
+    public boolean isRevoked() {
+        return revoked;
+    }
+
+    public void setRevoked(boolean revoked) {
+        this.revoked = revoked;
+    }
+
+    public Instant getCreatedOn() {
+        return createdOn;
+    }
+
+    public void setCreatedOn(Instant createdOn) {
+        this.createdOn = createdOn;
+    }
+
+    public String getReplacedBy() {
+        return replacedBy;
+    }
+
+    public void setReplacedBy(String replacedBy) {
+        this.replacedBy = replacedBy;
+    }
 
     public boolean isExpired() {
         return Instant.now().isAfter(this.expiryDate);

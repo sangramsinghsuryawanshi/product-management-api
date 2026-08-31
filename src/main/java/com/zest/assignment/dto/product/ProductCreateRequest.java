@@ -5,20 +5,10 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 @Schema(description = "Product creation payload")
 public class ProductCreateRequest {
 
@@ -29,6 +19,52 @@ public class ProductCreateRequest {
 
     @Valid
     @Schema(description = "List of items associated with this product")
-    @Builder.Default
     private List<ItemCreateRequest> items = new ArrayList<>();
+
+    public ProductCreateRequest() {
+    }
+
+    public ProductCreateRequest(String productName, List<ItemCreateRequest> items) {
+        this.productName = productName;
+        this.items = items != null ? items : new ArrayList<>();
+    }
+
+    public static ProductCreateRequestBuilder builder() {
+        return new ProductCreateRequestBuilder();
+    }
+
+    public static class ProductCreateRequestBuilder {
+        private String productName;
+        private List<ItemCreateRequest> items = new ArrayList<>();
+
+        public ProductCreateRequestBuilder productName(String productName) {
+            this.productName = productName;
+            return this;
+        }
+
+        public ProductCreateRequestBuilder items(List<ItemCreateRequest> items) {
+            this.items = items;
+            return this;
+        }
+
+        public ProductCreateRequest build() {
+            return new ProductCreateRequest(productName, items);
+        }
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public List<ItemCreateRequest> getItems() {
+        return items;
+    }
+
+    public void setItems(List<ItemCreateRequest> items) {
+        this.items = items;
+    }
 }
