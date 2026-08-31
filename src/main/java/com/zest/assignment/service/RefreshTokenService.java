@@ -4,7 +4,8 @@ import com.zest.assignment.entity.RefreshToken;
 import com.zest.assignment.entity.User;
 import com.zest.assignment.exception.InvalidTokenException;
 import com.zest.assignment.repository.RefreshTokenRepository;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,9 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.UUID;
 
-@Slf4j
 @Service
 public class RefreshTokenService {
+
+    private static final Logger log = LoggerFactory.getLogger(RefreshTokenService.class);
 
     private final RefreshTokenRepository refreshTokenRepository;
     private final long refreshTokenExpirationSeconds;

@@ -3,16 +3,18 @@ package com.zest.assignment.mapper;
 import com.zest.assignment.dto.product.ProductCreateRequest;
 import com.zest.assignment.dto.product.ProductResponse;
 import com.zest.assignment.entity.Product;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 
 @Component
-@RequiredArgsConstructor
 public class ProductMapper {
 
     private final ItemMapper itemMapper;
+
+    public ProductMapper(ItemMapper itemMapper) {
+        this.itemMapper = itemMapper;
+    }
 
     public Product toEntity(ProductCreateRequest request, String createdBy) {
         if (request == null) {
